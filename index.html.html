@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUNO PROMPT LAB</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#111620;--panel2:#171e2b;--line:#283244;--text:#eef2f8;--muted:#9ba8ba;--accent:#b8f34a;--accent2:#d5ff78;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2635 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:34px 20px 70px}.hero{display:flex;align-items:center;gap:16px;margin-bottom:26px}.logo{width:54px;height:54px;border:1px solid #53633c;border-radius:16px;display:grid;place-items:center;color:var(--accent);font-size:25px;background:#1b2515}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(25px,5vw,39px);line-height:1.05;margin:3px 0}.hero p{margin:6px 0 0;color:var(--muted)}
+.card{background:linear-gradient(145deg,#141b27,#0f141d);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #0003}.section-title{font-size:17px;margin:0 0 16px;display:flex;align-items:center;gap:10px}.num{color:var(--accent);font-size:12px;letter-spacing:.12em;font-weight:800}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#dce4ef}input,select,textarea{width:100%;border:1px solid #344155;background:#0b1018;color:var(--text);border-radius:10px;padding:12px 13px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #b8f34a18}textarea{resize:vertical;min-height:88px}textarea.song{min-height:230px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}.hint{font-size:12px;color:var(--muted);margin:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:1px solid #3b485b;border-radius:10px;background:#202a39;color:var(--text);padding:11px 15px;font:700 13px inherit;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.15);transform:translateY(-1px)}button.primary{background:var(--accent);color:#101509;border-color:var(--accent);font-weight:900;padding:14px 20px}button.ghost{background:transparent}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.result{display:none}.result.show{display:block}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tab{background:#0b1018;color:var(--muted)}.tab.active{border-color:var(--accent);color:var(--accent);background:#1b2515}.output{white-space:pre-wrap;background:#090e15;border:1px solid #293548;border-radius:12px;padding:16px;min-height:115px;font-size:13px;overflow-wrap:anywhere}.output-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0}.output-head h3{font-size:14px;margin:0}.small{font-size:11px;color:var(--muted)}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--accent);color:#101509;padding:10px 16px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}.pill{display:inline-block;padding:3px 8px;border:1px solid #43513a;border-radius:99px;color:var(--accent);font-size:11px}
+@media(max-width:650px){.wrap{padding:22px 13px 50px}.card{padding:16px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{align-items:flex-start}.actions button{flex:1}.output-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+ <div class="logo">♫</div><div><div class="eyebrow">SYSTEMFEHLER · CREATIVE TOOLS</div><h1>SUNO PROMPT LAB</h1><p>Dein Prompt-Generator für maßgeschneiderte Suno-Songs. <span class="pill">v1.1</span></p></div>
+</header>
+<section class="card">
+ <h2 class="section-title"><span class="num">01</span> Musikrichtung</h2>
+ <div class="grid">
+  <div class="field"><label for="genre">Hauptgenre</label><select id="genre"><option>Dark German Rap</option><option>Underground Rap</option><option>Boom Bap</option><option>Trap</option><option>Dark Trap</option><option>Conscious Rap</option><option>Battle Rap</option><option>Melodic Metalcore</option><option>Deathcore</option><option>Metalcore</option><option>Alternative Metal</option><option>Hard Rock</option><option>Cinematic Orchestral</option><option>Hip-Hop</option><option>Phonk</option><option>Individuell</option></select></div>
+  <div class="field"><label for="subgenre">Subgenre / Stilrichtung</label><input id="subgenre" value="Underground / Dark Conscious Rap" placeholder="z. B. Dark Conscious Rap"></div>
+ </div>
+</section>
+<section class="card">
+ <h2 class="section-title"><span class="num">02</span> Stimmung und Energie</h2>
+ <div class="grid">
+  <div class="field"><label for="mood">Grundstimmung</label><select id="mood"><option>Düster, aggressiv, atmosphärisch</option><option>Melancholisch und emotional</option><option>Brutal und kompromisslos</option><option>Motivierend und kraftvoll</option><option>Bedrohlich und episch</option><option>Kalt und dystopisch</option><option>Nachdenklich und tiefgründig</option><option>Selbstbewusst und dominant</option><option>Individuell</option></select></div>
+  <div class="field"><label for="energy">Dynamik</label><select id="energy"><option>Dynamischer Spannungsaufbau</option><option>Durchgehend hohe Energie</option><option>Ruhiger Beginn, explosive Hook</option><option>Wechsel zwischen ruhig und aggressiv</option><option>Maximale Härte von Anfang an</option><option>Atmosphärisch und langsam steigernd</option></select></div>
+ </div>
+</section>
+<section class="card">
+ <h2 class="section-title"><span class="num">03</span> Vocals und Flow</h2>
+ <div class="grid">
+  <div class="field"><label for="voice">Stimme</label><select id="voice"><option>Männlicher Rap, tiefe markante Stimme</option><option>Weiblicher Rap, kraftvolle Stimme</option><option>Männlicher Rap, raue Stimme</option><option>Weiblicher Gesang</option><option>Männlicher Clean Gesang</option><option>Männliche Growls und Clean Vocals</option><option>Wechsel zwischen männlich und weiblich</option><option>Mehrstimmige Vocals</option><option>Instrumental, keine Vocals</option></select></div>
+  <div class="field"><label for="delivery">Gesangsstil / Raptechnik</label><select id="delivery"><option>Technischer Rap, Doubletime und Triplets</option><option>Aggressiver Underground Rap</option><option>Ruhiger, kontrollierter Storytelling-Rap</option><option>Schneller Doubletime mit Flowwechseln</option><option>Melodischer Rap mit Gesangshook</option><option>Sprechgesang und Rap</option><option>Brutale Growls und Clean Vocals</option><option>Fry Screams und Shouts</option><option>Kraftvoller melodischer Gesang</option><option>Individuell</option></select></div>
+ </div>
+</section>
+<section class="card">
+ <h2 class="section-title"><span class="num">04</span> Instrumentierung und Beat</h2>
+ <div class="grid">
+  <div class="field full"><label for="instruments">Instrumente und Klangwelten</label><textarea id="instruments">Orchestrale Strings, harte Drums, tiefer Bass</textarea></div>
+  <div class="field"><label for="drums">Drums / Rhythmus</label><select id="drums"><option>Punchy Underground Boom-Bap Drums</option><option>Harte Trap Drums mit 808</option><option>Oldschool Hip-Hop Drums</option><option>Brutale Metalcore Drums mit Doublebass</option><option>Cinematic Percussion</option><option>Orchestrale Drums mit Impact</option><option>Minimalistische Drums</option><option>Individuell</option></select></div>
+  <div class="field"><label for="tempo">Tempo</label><select id="tempo"><option>Midtempo</option><option>Langsam</option><option>Schnell</option><option>Sehr schnell</option><option>Variable BPM / Tempowechsel</option><option>Halftime / Doubletime Wechsel</option></select></div>
+ </div>
+</section>
+<section class="card">
+ <h2 class="section-title"><span class="num">05</span> Produktion</h2>
+ <div class="grid">
+  <div class="field full"><label for="production">Soundqualität / Mix</label><select id="production"><option>Professionell, druckvoll, klarer Mix, breiter Sound</option><option>Roh, dreckig, authentischer Underground-Sound</option><option>Modern, druckvoll und basslastig</option><option>Cinematic, breit und episch</option><option>Dunkel, schwer und massiv</option><option>Organisch und live</option><option>Individuell</option></select></div>
+  <div class="field full"><label for="notes">Zusätzliche Anweisungen</label><textarea id="notes" placeholder="z. B. Keine Vocals im Intro, Hook mit Chören, Gitarrensolo vor dem letzten Part ..."></textarea></div>
+  <div class="field full"><label for="avoid">Was soll vermieden werden?</label><textarea id="avoid">Kein Autotune, keine kitschigen Melodien, keine unnötigen Gesangseinlagen</textarea></div>
+ </div>
+</section>
+<section class="card">
+ <h2 class="section-title"><span class="num">06</span> Songtext</h2>
+ <p class="hint">Füge deinen Text inklusive Abschnittsmarkierungen ein. Die Struktur wird aus deinen Tags übernommen, nicht über separate Songaufbau-Felder festgelegt.</p>
+ <div class="field" style="margin-top:13px"><label for="lyrics">Dein Songtext</label><textarea class="song" id="lyrics" placeholder="[Intro]&#10;&#10;[Part 1]&#10;Dein Songtext ...&#10;&#10;[Hook]&#10;..."></textarea></div>
+ <div class="small" id="charcount" style="text-align:right;margin-top:6px">0 Zeichen</div>
+ <div class="actions"><button class="primary" id="generate">✦ Suno-Prompt generieren</button><button class="ghost" id="reset">Zurücksetzen</button></div>
+</section>
+<section class="card result" id="results">
+ <h2 class="section-title"><span class="num">07</span> Dein Ergebnis</h2>
+ <div class="tabs"><button class="tab active" data-tab="style">Style Prompt</button></div>
+ <div id="stylepanel"><div class="output-head"><h3>STYLE OF MUSIC</h3><span class="small" id="stylecount"></span></div><div class="output" id="styleout"></div><div class="actions"><button class="primary copy" data-copy="styleout">Style Prompt kopieren</button></div></div>
+ <p class="hint" style="margin-top:14px">Hinweis: Der Generator erstellt eine strukturierte Prompt-Vorlage aus deinen Angaben. Eine echte semantische KI-Analyse des Textes ist in dieser lokalen Version noch nicht integriert.</p>
+</section>
+<p class="footer">SYSTEMFEHLER · SUNO PROMPT LAB · Deine Ideen. Dein Sound.</p>
+</main>
+<div class="toast" id="toast">In Zwischenablage kopiert</div>
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+const fields=['genre','subgenre','mood','energy','voice','delivery','instruments','drums','tempo','production','notes','avoid','lyrics'];
+$('lyrics').addEventListener('input',()=>{$('charcount').textContent=$('lyrics').value.length.toLocaleString('de-DE')+' Zeichen';});
+function makePrompts(){
+ const lyric=val('lyrics');
+ const structure=(lyric.match(/^\s*\[[^\]]+\]\s*$/gm)||[]).map(x=>x.trim()).filter((x,i,a)=>a.indexOf(x)===i);
+ const parts=[
+  val('genre'),val('subgenre'),val('mood'),val('energy'),
+  val('voice'),val('delivery'),val('instruments'),val('drums'),
+  val('tempo'),val('production'),
+  structure.length?'Use the exact section structure indicated in the supplied lyrics: '+structure.join(' → ')+'.':'Follow a coherent song structure that fits the supplied lyrics.',
+  'Match the vocal performance, rhythmic phrasing, emphasis, pauses and intensity to the meaning and emotional progression of each lyric section.',
+  'Keep the vocals intelligible and the mix balanced. Preserve a clear lead vocal over the instrumental.',
+  val('notes')
+ ].filter(Boolean);
+ const style=parts.join('. ').replace(/\.\./g,'.')+'.';
+ const direction=[
+  'Use the supplied lyrics exactly as written. Do not rewrite, omit, reorder or invent lines.',
+  structure.length?'Respect these section labels and their order: '+structure.join(' → ')+'.':'Follow the section labels present in the lyrics.',
+  'Adapt flow, syllable stress, pauses, vocal intensity and emotional delivery to each section.',
+  'Keep the performance natural, rhythmically precise and clearly articulated.',
+  val('avoid')?'Avoid: '+val('avoid')+'.':'',
+  val('notes')?'Additional direction: '+val('notes'):'' 
+ ].filter(Boolean).join(' ');
+ $('styleout').textContent=style;
+ $('stylecount').textContent=style.length+' Zeichen';
+ $('results').classList.add('show');
+ $('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('generate').addEventListener('click',makePrompts);
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const text=$(btn.dataset.copy).textContent;
+ try{await navigator.clipboard.writeText(text);}catch(e){const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();}
+ $('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1500);
+}));
+$('reset').addEventListener('click',()=>{
+ if(!confirm('Alle Eingaben zurücksetzen?'))return;
+ $('genre').selectedIndex=0;$('subgenre').value='Underground / Dark Conscious Rap';
+ $('mood').selectedIndex=0;$('energy').selectedIndex=0;$('voice').selectedIndex=0;$('delivery').selectedIndex=0;
+ $('instruments').value='Orchestrale Strings, harte Drums, tiefer Bass';$('drums').selectedIndex=0;$('tempo').value='Midtempo';
+ $('production').selectedIndex=0;$('notes').value='';$('avoid').value='Kein Autotune, keine kitschigen Melodien, keine unnötigen Gesangseinlagen';$('lyrics').value='';$('charcount').textContent='0 Zeichen';$('results').classList.remove('show');
+});
+</script>
+</body></html>
